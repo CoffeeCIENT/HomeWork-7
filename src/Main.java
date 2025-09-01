@@ -2,7 +2,8 @@
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        for (int firstFriday = 2, day = 1; day <= 31; day++) {
+        int firstFriday = 2;
+        for (int day = 1; day <= 31; day++) {
             if (day == firstFriday) {
                 System.out.println("Сегодня пятница, " + firstFriday + "-е число. Необходимо подготовить отчет.");
                 firstFriday = firstFriday + 7;
@@ -10,17 +11,26 @@ public class Main {
         }
 
         int completedDistance = 0;
-        int uncompletedDistance = 42_195;
+        int unCompletedDistance = 42_195;
         do {
+            if (unCompletedDistance <= 195) {
+                System.out.println("Вы почти у финиша!");
+                break;
+            }
             completedDistance = completedDistance + 500;
-            uncompletedDistance = uncompletedDistance - 500;
-            System.out.println("Держитесь! Осталось " + uncompletedDistance + " метров.");
+            unCompletedDistance = unCompletedDistance - 500;
+            System.out.println("Держитесь! Осталось " + unCompletedDistance + " метров.");
         }
-        while (completedDistance <= 42_195 && uncompletedDistance > 195);
+        while (completedDistance <= 42_195);
 
-        for (int aCompletedDistance = 0, aUncompletedDistance = 42_195; aCompletedDistance <= 42_195 && aUncompletedDistance > 195; aCompletedDistance = aCompletedDistance + 500) {
-            aUncompletedDistance = aUncompletedDistance - 500;
-            System.out.println("Держитесь! Осталось " + aUncompletedDistance + " метров.");
+        int forUnCompletedDistance = 42_195;
+        for (int forCompletedDistance = 0; forCompletedDistance <= 42_195; forCompletedDistance = forCompletedDistance + 500) {
+            if (forUnCompletedDistance <= 195) {
+                System.out.println("Вы почти у финиша!");
+                break;
+            }
+            forUnCompletedDistance = forUnCompletedDistance - 500;
+            System.out.println("Держитесь! Осталось " + forUnCompletedDistance + " метров.");
         }
 
         int aDay = 1;
@@ -57,7 +67,7 @@ public class Main {
                 total = total + ((total * 7) / 100);
             }
             total = total + 15_000;
-            System.out.println(month + "-й месяц. Текущая сумма: " + total);
+            System.out.println(month + "-й месяц. Текущая сумма: " + String.format("%.2f", total));
             month++;
             if (total >= 12_000_000) {
                 break;
